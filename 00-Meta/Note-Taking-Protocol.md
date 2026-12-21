@@ -91,23 +91,22 @@ Raw notes are **narrative-driven records**, not rigid forms. The goal is to capt
 
 **Structure (Loose, Narrative-First):**
 
-1.  **What We Did (The Story):** Write chronologically. Don't just say "Fixed bug." Tell the story: *"Spent 45 mins debugging why the blog wasn't loading. Turns out the nginx config had a typo: `hirerion` instead of `hierion`. Fixed it, reloaded, live."* Include commands, error messages, and the "aha!" moments.
-2.  **The Breakdown (What Failed):** What failed? What was confusing? What took way too long? Be specific. *"The deploy key didn't work because the SSH config had the wrong path. Wasted 20 mins before realizing the typo."*
+1.  **What We Did:** Write chronologically. Don't just say "Fixed bug." Tell the story: *"Spent 45 mins debugging why the blog wasn't loading. Turns out the nginx config had a typo: `hirerion` instead of `hierion`. Fixed it, reloaded, live."* Include commands, error messages, and the "aha!" moments.
+2.  **The Breakdown (What Failed, if anythin):** What failed? What was confusing? What took way too long? Be specific. *"The deploy key didn't work because the SSH config had the wrong path. Wasted 20 mins before realizing the typo."*
 3.  **Decisions & Why:** What did we decide? Why? *"Decided to use a 30-min cron pull instead of instant webhook. Reason: simple, safe, gives us a grace window to edit mistakes before they go live."*
 4.  **Nuggets & Vibes:** The funny moments, the weird insights, the "aha!" moments. *"Realized the mycelium philosophy applies to git branches too: they grow, connect, and sometimes need pruning."*
-5.  **Next Steps (Optional):** Only if there's a clear, actionable task left hanging. Otherwise, skip it.
 
 **Tone Guidelines:**
 -   **Honest:** Admit when you messed up. *"I forgot to set the password for the cadmies user and got stuck for an hour."*
 -   **Specific:** Names, commands, timestamps, error messages.
 -   **Human:** It's okay to say "this sucked" or "that was cool."
--   **No Fluff:** Cut the corporate speak. Get straight to the point.
+-   **No Fluff:** Get straight to the point.
 
 **Example Snippet (Good):**
 > "We spent the afternoon building the blog. Started with a private repo, added a deploy key, then realized the droplet didn't have Hugo installed. Installed it, built the site, but Nginx was serving the default page because the server_name was misspelled. Fixed the typo, reloaded, SSL issued. Finally live! The vibe was 'frustrated but triumphant.'"
 
 **Example Snippet (Bad - Too Rigid):**
-> "**What We Did:** Built blog. **What Broke:** Nginx. **Fix:** Typo. **Next Steps:** None."
+> "**What We Did:** Built blog. **What Broke:** Nginx. **Fix:** Typo."
 
 **Rules for Raw:**
 
@@ -115,8 +114,6 @@ Raw notes are **narrative-driven records**, not rigid forms. The goal is to capt
 -   Date your entries. Even a quick `2026-05-14` at the top helps trace idea lineage.
 -   Use `[[double brackets]]` to link to related concepts, phases, sessions, or people.
 -   **Link only to notes that exist.** Links to nonexistent notes are treated as dead links by vault health validation and fail the build. In a live working session (Obsidian editor), red links are fine as future spores — but before a note is committed to the vault, either the target must exist or the reference must be plain text. Spores become wikilinks at the moment they sprout.
--   Tag generously but loosely. `#idea`, `#question`, `#breakthrough`, `#bug`, `#wtf`
--   No pressure to organize. The mycelium finds connections organically.
 -   Session notes must include the standard session template sections (but follow the Field Notes style above).
 
 ---
@@ -215,19 +212,11 @@ The Breakdown
 Decisions & Why
 (What did we decide and why?)
 
-Nuggets & Vibes
-(Funny moments, weird insights, quotes)
-
-Next Steps (Optional)
-(Only if there's a clear, actionable task left hanging)
-
-Tags Tag Usage #idea A new concept, approach, or possibility #question Something that needs answering #breakthrough A significant insight or discovery #bug Something broken that needs fixing #decision An architectural or design choice #phase-XX Relates to a specific roadmap phase #harvester, #map, #gateway Tool-specific notes #collaboration Cross-mycelium or external partnership
-
 Collaboration Notes All external collaboration documentation lives in Polished-CADMIES/05-Collaboration/. Each collaborator gets a note with: who they are, what they built, how their work intersects with CADMIES, links to their work, and collaboration status.
 
 Classification & Privacy Polished notes are safe for public viewing. No personal information beyond first initial.
 
-Raw notes may contain local paths, unfiltered thoughts, and personal references. Not for public distribution.
+Raw notes may contain, unfiltered thoughts, and personal references.
 
 Sensitive files are excluded from GitHub via .gitignore.
 
@@ -259,27 +248,9 @@ Raw notes absorb this material on autopilot. Catch it BEFORE the commit; git his
 
 ---
 
-## Export-On-Demand Doctrine (gardener-approved, 2026-12-14)
-
-SOPs and Polished phase notes are canonical as Markdown. PDFs are
-generated exports, never maintained documents:
-
-1. Canonical = Markdown in the vault. All editing, versioning, validation,
-   and wikilinks happen here.
-2. PDFs are printed on demand only — when an artifact ships (Zenodo
-   release, external handoff, formal submission). Pandoc render, stamped
-   with version + Zulu date + license.
-3. Exports land in the artifact staging area (zenodo-release/artifact/
-   on the droplet), never beside their sources in the vault.
-4. No standing PDF copies, no version-suffix PDF graveyards, no
-   two-source drift. If a PDF disagrees with the vault, the vault wins.
-5. Converting a SOP to PDF-in-place (replacing the Markdown) is
-   forbidden — it breaks wikilinks and validator coverage.
-
-
 ***
 
-## World-Class Standards Layer (gardener-approved, 2026-12-14; ISO-primary as of v1.5.0, 2026-12-20)
+## World-Class Standards Layer (2026-12-14; ISO-primary as of v1.5.0, 2026-12-20)
 
 The protocol operates to recognized international standards, gardener-style:
 vocabulary and honest self-assessment, no certification costumes. The narrative
