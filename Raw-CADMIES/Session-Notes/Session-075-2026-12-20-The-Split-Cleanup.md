@@ -21,7 +21,7 @@ All timestamps Zulu.
 
 (The gardener will fill this in.)
 
-## What We Did (The Story)
+## What We Did
 
 One conversation, one decision, three identities redrawn. The gardener came
 in with the verdict already formed: the proton addresses served us with
