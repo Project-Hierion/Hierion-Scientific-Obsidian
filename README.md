@@ -28,4 +28,4 @@ This repository was split from [Hierion-CADMIES](https://github.com/Project-Hier
 ## Contact
 
 - Official communications: CADMIES@project-hierion.org
-- Organization / administration: hierion@project-hierion.org (never used for correspondence)
+- Gardener-direct: hierion-gardener@project-hierion.org
