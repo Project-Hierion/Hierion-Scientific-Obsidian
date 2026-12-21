@@ -1,0 +1,26 @@
+# ============================================
+# Hierion-Scientific-Obsidian .gitignore
+# ============================================
+# Vault content is markdown; keep the tree clean of
+# ephemeral validator artifacts and local noise.
+
+# Validator artifacts (Generated-Artifact Law)
+repo-maintenance-automation/logs/
+repo-maintenance-automation/logs/backups/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/

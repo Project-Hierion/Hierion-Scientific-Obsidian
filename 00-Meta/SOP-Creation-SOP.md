@@ -3,7 +3,7 @@ type: protocol
 version: 0.2.0
 date: 2026-09-06
 status: DRAFT
-related: "[[Note-Taking Protocol]], [[CADMIES-Canon]], [[NASA-level standards reference]]"
+related: "[[Note-Taking-Protocol]], [[CADMIES-Canon]], [[NASA-level standards reference]]"
 ---
 
 # SOP Creation SOP
@@ -330,7 +330,7 @@ add sections or procedures. Patches fix errors.
 Keep a version history note in the Appendices. Log what changed and why.
 
 Relationship to Other Standards
-This SOP builds on the [[Note-Taking Protocol]] for naming and linking
+This SOP builds on the [[Note-Taking-Protocol]] for naming and linking
 philosophy, [[CADMIES-Canon]] for ecosystem context, and the
 [[NASA-level standards reference]] for rigor. Local SOP vaults are
 exempt from repo validation, but the thinking carries over.

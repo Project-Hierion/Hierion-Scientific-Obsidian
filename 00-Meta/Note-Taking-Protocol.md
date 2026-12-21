@@ -182,7 +182,7 @@ Red links (notes that don't exist yet) are planted spores. They mark where futur
 
 Script files, concept IDs, and other non-note references should use backtick code formatting, not wikilinks.
 
-Automation & Validation The vault is monitored by an automated validation system (repo-maintenance-automation; migrating with the vault to this repository following the 2026-12-20 split).
+Automation & Validation The vault is monitored by an automated validation system in this repository: repo-maintenance-automation/ (relocated with the vault from Hierion-CADMIES in the 2026-12-20 split).
 
 validate_vault.py — scans all notes for frontmatter consistency, dead wikilinks, missing sections, duplicate files, roadmap drift, and missing file extensions.
 
@@ -408,9 +408,9 @@ standards lineage statement — NASA practice acknowledged as ancestral doctrine
 ISO layer named operative. Renamed: protocol title to Scientific Obsidian
 Note-Taking Protocol (vault is ecosystem-wide post-split). Updated: Purpose
 section standards list; validator path references (vault moved to its own
-repository 2026-12-20); related frontmatter link from `[[NASA-level standards
-reference]]` to `[[ISO-standards-reference]]` (to be created as the ISO-keyed
-successor; the NASA document remains as retired ancestral doctrine).
+repository 2026-12-20); related frontmatter link from the NASA-level standards reference to
+ISO-standards-reference (the ISO-keyed successor, created this session; the
+NASA document remains as retired ancestral doctrine).
 
 Why: The 2026-12-20 split gave Scientific Obsidian its own repository and a
 `submissions/` layer governed by venue templates; the protocol's standards

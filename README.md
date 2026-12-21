@@ -1,5 +1,7 @@
 # Hierion-Scientific-Obsidian
 
+<p align="center"><img alt="Vault Health" src="https://github.com/Project-Hierion/Hierion-Scientific-Obsidian/actions/workflows/vault-check.yml/badge.svg"></p>
+
 The scientific record of Project Hierion — the CADMIES ecosystem's documentation layer. Polished phase reports, raw session field notes, SOPs, and project archives, maintained by an open-science co-gardener workflow.
 
 ## What this repository is

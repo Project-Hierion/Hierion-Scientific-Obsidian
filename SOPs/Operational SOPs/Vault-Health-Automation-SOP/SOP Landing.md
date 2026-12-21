@@ -4,7 +4,7 @@ system: Vault Health Automation
 version: 1.0.0
 date: 2026-11-24
 status: Active
-related: "[[SOP-Creation-SOP]], [[Note-Taking Protocol]], [[growth_roadmap]]"
+related: "[[SOP-Creation-SOP]], [[Note-Taking-Protocol]], [[growth_roadmap]]"
 ---
 
 # Vault Health Automation SOP
