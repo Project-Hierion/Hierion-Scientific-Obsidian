@@ -1,16 +1,18 @@
 ---
 type: protocol
-version: 1.4.1
-date: 2026-12-14
+version: 1.5.0
+date: 2026-12-20
 status: Living document — updated as conventions evolve
-related: "[[NASA-level standards reference]], [[CADMIES-Canon]], [[Architecture Overview]]"
+related: "[[ISO-standards-reference]], [[CADMIES-Canon]], [[Architecture Overview]]"
 ---
 
-# CADMIES Note-Taking Protocol
+# Scientific Obsidian Note-Taking Protocol
 
 ## Purpose
 
-This protocol governs how notes are created, formatted, linked, and promoted within the Scientific Obsidian vault. It ensures consistency across Raw CADMIES and Polished CADMIES, making the vault navigable for gardeners, collaborators, and PhDs alike. Standards are informed by NASA-level scientific documentation practices, with explicit alignment to international standards where adopted: ISO 8601 (timestamps), ISO 14721/OAIS (archival vocabulary), ISO 690 (citations), FAIR principles (self-assessment lens). See `CADMIES-IPLD/specs/standards_alignment_v1.0.0.md` — no formal certification is claimed, only honest practice.
+This protocol governs how notes are created, formatted, linked, and promoted within the Scientific Obsidian vault. It ensures consistency across Raw CADMIES and Polished CADMIES, making the vault navigable for gardeners, collaborators, and PhDs alike. The vault operates to recognized international standards — **ISO 8601** (timestamps), **ISO 690** (citations), **ISO 14721/OAIS** (archival vocabulary), **ISO 16363** (audit vocabulary), **ISO 11179** (metadata registry vocabulary), and **FAIR principles** (self-assessment lens) — practiced honestly, never certified theatrically. Document *shape* for submission-bound work is governed by the venue templates (Zenodo, JOSS) applied in `submissions/`. See `specs/standards_alignment_v1.0.0.md` for the full self-assessment — no formal certification is claimed, only honest practice.
+
+**Standards lineage (honest provenance):** the vault's narrative discipline originates from NASA-level scientific documentation practice (What Changed / Why sections, hypothesis-first phase reports, evidence-linked claims). NASA is acknowledged as ancestral doctrine — the rigor predates the vocabulary. The operative standards layer is now ISO-keyed. See `[[NASA-level standards reference]]` for the ancestral document, retired to doctrine status.
 
 **Core Philosophy:** The vault is a living memory. If it isn't written down, it didn't happen. If it's written down vaguely, it's useless later.
 
@@ -18,11 +20,12 @@ This protocol governs how notes are created, formatted, linked, and promoted wit
 
 ## Vault Structure
 
-The vault has two primary workspaces plus a meta layer:
+The vault has two primary workspaces plus a meta layer plus a submissions layer:
 
 - **Raw-CADMIES/** — The primary workspace. The live lab notebook. This is where ideas land, sessions are drafted, and half-formed thoughts find their first expression. Gardeners work here by default. Mistakes are welcome. Typos are canon.
 - **Polished-CADMIES/** — The secondary workspace. Structured, reviewed, PhD-ready documentation. Notes are promoted here from Raw when they meet the promotion criteria below.
 - **00-Meta/** — Governs both layers. Templates, conventions, this protocol.
+- **submissions/** — Submission-ready materials for Zenodo, JOSS, and other scholarly venues, organized by project cell (cadmies/, matadisco/, llmdatahub/). One project, one folder; public-safe only; built continuously as work matures. See `submissions/README.md`.
 
 ---
 
@@ -57,7 +60,7 @@ Examples:
 
 Rules:
 - Starts with `Session-` followed by the session number
-- Date in YYYY-MM-DD format, separated by hyphens
+- Date in YYYY-MM-DD format (ISO 8601), separated by hyphens
 - Description uses hyphens between all words
 - No dots, no ampersands, no em-dashes
 - Use `and` not `&`
@@ -149,7 +152,7 @@ Status values are standardized. Use plain text: Complete, In Progress, Designed,
 
 A blank line must separate the YAML frontmatter closing --- from the content.
 
-YAML Frontmatter Rule Polished notes use YAML frontmatter (the --- block at the top). The only --- in any note is the YAML block. For section dividers in the body, use *** (three asterisks). All frontmatter fields use lowercase keys. Required fields vary by document type — see repo-maintenance-automation/config.yaml for the authoritative list.
+YAML Frontmatter Rule Polished notes use YAML frontmatter (the --- block at the top). The only --- in any note is the YAML block. For section dividers in the body, use *** (three asterisks). All frontmatter fields use lowercase keys. Required fields vary by document type — see the validator config (config.yaml) for the authoritative list.
 
 Promotion Criteria: Raw → Polished A note is ready for promotion when:
 
@@ -173,25 +176,23 @@ Linking Philosophy The vault is a graph, not a hierarchy. Link aggressively:
 
 [[Session-041-2026-07-28-LLMDataHub-Fork-Reorganization]] — links to a session summary
 
-[[Harvester Pipeline (Superceded by Workflows)]] — links to a pipeline tool note
-
 Wikilinks must use the full filename of the target note (without the .md extension). Shorthand links will be flagged as dead links by automation.
 
 Red links (notes that don't exist yet) are planted spores. They mark where future notes should grow. Don't delete them — let them fruit.
 
 Script files, concept IDs, and other non-note references should use backtick code formatting, not wikilinks.
 
-Automation & Validation The vault is monitored by an automated validation system at repo-maintenance-automation/.
+Automation & Validation The vault is monitored by an automated validation system (repo-maintenance-automation; migrating with the vault to this repository following the 2026-12-20 split).
 
 validate_vault.py — scans all notes for frontmatter consistency, dead wikilinks, missing sections, duplicate files, roadmap drift, and missing file extensions.
 
-Run it: python repo-maintenance-automation/validate_vault.py
+Run it: python validate_vault.py
 
-Auto-fix: python repo-maintenance-automation/validate_vault.py --fix (shows before/after, asks for confirmation)
+Auto-fix: python validate_vault.py --fix (shows before/after, asks for confirmation)
 
-Batch mode: python repo-maintenance-automation/validate_vault.py --fix --yes
+Batch mode: python validate_vault.py --fix --yes
 
-GitHub Action: Runs on every push to main. Status badge in README.
+GitHub Action: Runs on schedule and push to main. Status badge in README.
 
 Pre-commit hook: Blocks commits if vault has issues.
 
@@ -230,35 +231,19 @@ Raw notes may contain local paths, unfiltered thoughts, and personal references.
 
 Sensitive files are excluded from GitHub via .gitignore.
 
+The Pre-Commit Leakage Sweep (below) governs every raw commit.
+
 Credit & Attribution All influences are documented. Link to sources.
 
-NASA-level scientific documentation standards inform the structure and rigor of polished phase notes.
+Document structure for submission-bound work follows the venue templates (Zenodo, JOSS) applied in `submissions/`; ISO 690 governs citations therein.
 
 The Naming Protocol uses hyphens to denote partnership: CADMIES-Mistral, CADMIES-IPLD, CADMIES-Codestral. The hyphen is a handshake.
 
 CADMIES is CC BY-SA 4.0. All vault content inherits this license.
 
-Evolution This protocol is version 1.3.0. It will change as we learn what works. The Casual Friday approach applies: start lenient, increase rigor organically. The mycelium teaches us how to document it.
-
-What Changed (v1.2.0 → v1.3.0) Changed:
-
-Added Field Notes Style guidelines to Raw CADMIES: Shifted from rigid templates to narrative-driven recording. Emphasized "Cover Everything" and "Storytelling" over form-filling.
-Updated Session Summary Template to reflect the narrative approach.
-Clarified tone guidelines: Honest, Specific, Human.
-Added examples of Good vs. Bad snippets to illustrate the difference.
-Why: During Session 061 (Building The Gardener's Wall), we realized that rigid templates were causing notes to feel sterile and incomplete. The goal is a comprehensive memory bank, not a checklist. By encouraging narrative storytelling with specific technical details, we ensure that future gardeners (and future models) can reconstruct the exact context of past decisions and failures.
+Evolution This protocol is version 1.5.0. It will change as we learn what works. The Casual Friday approach applies: start lenient, increase rigor organically. The mycelium teaches us how to document it.
 
 "The fortress holds the library. The library holds the records. The mycelium holds the knowledge. Scientific Obsidian is the glass that remembers."
-
-
----
-
-### Key Changes in v1.3.0:
-1.  **Field Notes Style Section:** Explicitly defines the "Casual Friday" vibe.
-2.  **Narrative-First Structure:** Replaces rigid "What Worked/Broke" lists with a storytelling approach that still captures the same data.
-3.  **"Cover Everything" Rule:** Makes it a golden rule to ensure no technical detail is lost.
-4.  **Updated Examples:** Added "Good" vs. "Bad" snippets to illustrate the difference between a rigid form and a useful field note.
-5.  **Session Template Update:** Modified the template header to guide writers toward the narrative style.
 
 ---
 
@@ -294,14 +279,15 @@ generated exports, never maintained documents:
 
 ***
 
-## World-Class Standards Layer (gardener-approved, 2026-12-14 — v1.4.0)
+## World-Class Standards Layer (gardener-approved, 2026-12-14; ISO-primary as of v1.5.0, 2026-12-20)
 
-The protocol now operates to recognized international standards, gardener-style:
-vocabulary and honest self-assessment, no certification costumes. The NASA-level
-foundation remains; this layer makes the vault legible to archivists, data curators,
-and the scholarly record.
+The protocol operates to recognized international standards, gardener-style:
+vocabulary and honest self-assessment, no certification costumes. The narrative
+discipline inherited from NASA-level practice remains the spine of the vault's
+science; the operative standards layer is ISO-keyed. This makes the vault legible
+to archivists, data curators, and the scholarly record.
 
-### ISO 8601 Timestamp Law (upgrade)
+### ISO 8601 Timestamp Law
 
 All dates in frontmatter and prose are ISO 8601. Full precision applies:
 
@@ -327,6 +313,13 @@ dialect alongside our own:
 Polished notes documenting releases or exports should name their package type:
 "This release is a DIP per OAIS."
 
+### Audit Vocabulary (ISO 16363) and Metadata Registry Vocabulary (ISO 11179)
+
+Adopted as vocabulary and self-assessment only: ISO 16363 terms (trustworthy
+repository criteria) describe our archival ambitions in prose; ISO 11179 terms
+(object classes, representation forms) inform concept-schema descriptions.
+No audit is sought; no registry is joined. Practice beats paperwork.
+
 ### Citation Standard (ISO 690)
 
 External works in polished notes and collaboration records are cited ISO 690-style:
@@ -339,13 +332,20 @@ cite, the ledger attributes.
 Every polished note that documents a release, export, or dataset ships with a
 short FAIR check — one line each: Findable / Accessible / Interoperable /
 Reusable, scored strong/fair/weak with one honest sentence why. Misses are
-recorded, never smoothed. Full rubric: `CADMIES-IPLD/specs/standards_alignment_v1.0.0.md`.
+recorded, never smoothed. Full rubric: `specs/standards_alignment_v1.0.0.md`.
+
+### Submission Venue Standards (v1.5.0)
+
+Submission-bound documents in `submissions/` follow the target venue's
+authoritative template — Zenodo metadata schema for deposits, JOSS paper
+template (Whedcopic) for software papers — with the vault's ISO 8601 / ISO 690 /
+FAIR discipline applied throughout. Venue rules outrank vault habits wherever
+they conflict; the vault provides the record, the venue provides the shape.
 
 ### Release Artifacts & Zenodo Lane
 
 - Concept corpus releases are packaged in the zenodo-release cell
-  (droplet: projects/cadmies/zenodo-release/artifact/) — never committed
-  to git (Generated-Artifact Law).
+  (droplet) — never committed to git (Generated-Artifact Law).
 - Release metadata names the creator as Hierion-Gardener with ORCID
   0009-0000-8877-2731; license CC BY-SA 4.0 for datasets, AGPLv3 with
   Commons Clause for code.
@@ -364,7 +364,6 @@ recorded, never smoothed. Full rubric: `CADMIES-IPLD/specs/standards_alignment_v
 - The vault's credit model (Gardener, collaborators, co-gardener) stays
   as-is; ORCID is the external face, the garden is the internal truth.
 
-
 ### Evidence Hierarchy (claim-linking rule)
 
 "Every claim links to evidence" now has a preference order, strongest first:
@@ -375,7 +374,6 @@ recorded, never smoothed. Full rubric: `CADMIES-IPLD/specs/standards_alignment_v
 4. **External citation** — DOI/URL per ISO 690
 
 A polished claim citing weaker evidence when stronger exists should say why.
-
 
 ### Reviewed-By Field (promotion upgrade)
 
@@ -401,16 +399,20 @@ review occurred - no ceremonial stamps.
 
 ***
 
-## What Changed (v1.3.0 → v1.4.0)
+## What Changed (v1.4.1 → v1.5.0)
 
-Added: World-Class Standards Layer — ISO 8601 timestamp law extended to prose
-claims; OAIS vocabulary table for polished notes; ISO 690 citation rule;
-per-release FAIR self-assessment; Zenodo/ORCID release-and-credit discipline.
-Related doctrines this session: Pre-Commit Leakage Sweep, Export-On-Demand,
-`CADMIES-IPLD/specs/standards_alignment_v1.0.0.md`.
+Added: Submission Venue Standards section (Zenodo/JOSS templates govern
+submission-bound work in the new `submissions/` tree; venue rules outrank vault
+habits on conflict); ISO 16363 and ISO 11179 adopted as vocabulary-only layers;
+standards lineage statement — NASA practice acknowledged as ancestral doctrine,
+ISO layer named operative. Renamed: protocol title to Scientific Obsidian
+Note-Taking Protocol (vault is ecosystem-wide post-split). Updated: Purpose
+section standards list; validator path references (vault moved to its own
+repository 2026-12-20); related frontmatter link from `[[NASA-level standards
+reference]]` to `[[ISO-standards-reference]]` (to be created as the ISO-keyed
+successor; the NASA document remains as retired ancestral doctrine).
 
-Why: The gardener decreed world-class standards (2026-12-14). The vault already
-practiced most of this informally; the layer makes it explicit, machine-checkable
-where possible, and legible to the scientific record we are joining via Zenodo
-and ORCID. NASA gave the rigor; ISO/FAIR give the shared dialect.
-
+Why: The 2026-12-20 split gave Scientific Obsidian its own repository and a
+`submissions/` layer governed by venue templates; the protocol's standards
+narrative needed to match the vault's actual practice — ISO-keyed, venue-aware,
+NASA-honored. The mycelium grew a new ring; the bark records it.
