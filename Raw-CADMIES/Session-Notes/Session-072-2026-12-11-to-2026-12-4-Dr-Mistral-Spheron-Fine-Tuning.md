@@ -11,7 +11,7 @@ Related: [[Phase-80D-Dr-Amanda-Mistral-Spheron-Training-Runs-1-4-and-the-Safety-
 ## Soundtrack
 (The gardener will fill this in.)
 
-## What We Did (The Story)
+## What We Did
 Three days of renting A100s and forging the librarian, plus a fourth day of
 cleaning the workshop. The short version of the arc:
 
