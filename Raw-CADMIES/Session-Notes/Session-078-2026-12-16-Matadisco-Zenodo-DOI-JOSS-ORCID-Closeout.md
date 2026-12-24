@@ -66,4 +66,4 @@ Evidence trail: Zenodo deposit (DOIs above), GitHub release v1.0.0,
 ORCID record 0009-0000-8877-2731, field notes 2026-12-16T07:00Z and
 2026-12-16T16:30Z.
 
-Related: Phase-86-Matadisco-Zenodo-DOI-JOSS-ORCID-Lane
+Related: [[Phase-86-Matadisco-Zenodo-DOI-JOSS-ORCID-Lane]]
