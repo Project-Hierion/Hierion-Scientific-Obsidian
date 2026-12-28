@@ -78,13 +78,18 @@ def main(argv=None):
 
     stats = build_stats()
 
+    # Drop the volatile timestamp before comparing: counts are the contract,
+    # "generated" is bookkeeping. Without this, every CI run would re-commit
+    # an identical stats file with a fresh timestamp.
+    COUNT_KEYS = ("notes", "polished", "raw", "phases", "sessions", "sops")
+
     if args.check:
         if not STATS_JSON.exists():
             print("vault-stats.json missing (out of date)")
             return 1
         with open(STATS_JSON, "r", encoding="utf-8") as f:
             current = json.load(f)
-        keys = ("notes", "polished", "raw", "phases", "sessions", "sops")
+        keys = COUNT_KEYS
         if all(current.get(k) == stats[k] for k in keys):
             print("vault-stats.json is current")
             return 0
@@ -93,6 +98,16 @@ def main(argv=None):
             if current.get(k) != stats[k]:
                 print(f"  {k}: current={current.get(k)} built={stats[k]}")
         return 1
+
+    if STATS_JSON.exists():
+        try:
+            with open(STATS_JSON, "r", encoding="utf-8") as f:
+                current = json.load(f)
+            if all(current.get(k) == stats[k] for k in COUNT_KEYS):
+                print("vault-stats.json counts unchanged; leaving file untouched")
+                return 0
+        except (json.JSONDecodeError, OSError):
+            pass
 
     with open(STATS_JSON, "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2)
