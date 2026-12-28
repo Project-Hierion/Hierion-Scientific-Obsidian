@@ -1,4 +1,8 @@
-# Hierion-Scientific-Obsidian
+<div align="center">
+  <img src="assets/scientific-obsidian-banner.png" alt="Scientific Obsidian — the scientific record of Project Hierion" width="720">
+</div>
+
+<h1 align="center">Hierion-Scientific-Obsidian</h1>
 
 <p align="center">
 <img alt="Vault Health" src="https://github.com/Project-Hierion/Hierion-Scientific-Obsidian/actions/workflows/vault-check.yml/badge.svg">
@@ -11,7 +15,6 @@
 </p>
 
 The scientific record of Project Hierion — the CADMIES ecosystem's documentation layer. Polished phase reports, raw session field notes, SOPs, and project archives, maintained by an open-science co-gardener workflow.
-
 ## What this repository is
 
 Scientific Obsidian is the vault where Project Hierion keeps its memory: development history, integration phases, sibling origins, collaborative narrative, and the training biography of Dr. Amanda Mistral. It is the ecosystem's shared record — deliberately broad, because the documentation layer's breadth is not contamination, it is the record doing its job.
