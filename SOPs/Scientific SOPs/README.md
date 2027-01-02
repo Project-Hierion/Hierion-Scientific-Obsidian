@@ -1,8 +1,8 @@
 ---
 type: index
-date: 2026-09-06
+date: 2027-01-02
 status: ACTIVE
-related: "[[SOP Creation SOP]], [[Dr-Mistral-Training-SOP]]"
+related: "[[SOP Creation SOP]], [[Dr-Mistral-Training-SOP]], [[Zenodo-ORCID-JOSS-Workflow-SOP-v0.2]]"
 ---
 
 # Scientific SOPs
@@ -25,3 +25,8 @@ directory when they are ready to share.
   - Dr. Amanda Mistral Training Blueprint v4.1.0 — July 22, 2026
   - Persona Training Pipeline — Captain Zara Steele Test Case — July 23, 2026
   - Dr. Amanda Mistral Persona Training — Test Results — July 23, 2026
+
+- **Zenodo-ORCID-JOSS-Workflow-SOP-v0.2** — the repeatable procedure for taking a
+  Project Hierion project into the scholarly record: Zenodo archival deposit with
+  versioned DOI, ORCID as the human identity anchor, and a JOSS paper. Public-safe
+  edition (v0.2, 2027-01-02); maintainer-only actions clearly marked.
